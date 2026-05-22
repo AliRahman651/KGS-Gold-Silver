@@ -1,0 +1,973 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="Karachi Gold&Silver.png">
+    <title>KGS — Karachi Gold & Silver</title>
+
+    <!-- CHART -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- ICONS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial;
+        }
+        
+        body {
+            background: #020817;
+            color: white;
+            overflow-x: hidden;
+        }
+        /* BG GLOW */
+        
+        body::before {
+            content: "";
+            position: fixed;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, #0ea5e944 0%, transparent 70%);
+            top: -250px;
+            left: -250px;
+            z-index: -1;
+        }
+        
+        .container {
+            padding: 20px;
+        }
+        /* HEADER */
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 32px;
+            font-weight: bold;
+            color: #38bdf8;
+        }
+        
+        .logoDot {
+            width: 18px;
+            height: 18px;
+            background: #3b82f6;
+            border-radius: 50%;
+            box-shadow: 0 0 20px #3b82f6;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            50% {
+                opacity: .4;
+                transform: scale(.8);
+            }
+        }
+        
+        .topRight {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .location {
+            color: #38bdf8;
+            font-size: 18px;
+        }
+        
+        .live {
+            background: #052e16;
+            color: #22c55e;
+            padding: 10px 16px;
+            border-radius: 12px;
+            font-weight: bold;
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            50% {
+                opacity: .6;
+            }
+        }
+        /* TOP CARDS */
+        
+        .topCards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .card {
+            background: linear-gradient(145deg, #071226, #0b1324);
+            border: 1px solid #123;
+            border-radius: 22px;
+            padding: 25px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 25px rgba(0, 150, 255, .1);
+        }
+        
+        .card::before {
+            content: "";
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, #0ea5e922 0%, transparent 70%);
+            top: -120px;
+            right: -120px;
+        }
+        
+        .cardTitle {
+            color: #cbd5e1;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .cardPrice {
+            font-size: 52px;
+            font-weight: bold;
+        }
+        
+        .goldPrice {
+            color: #facc15;
+        }
+        
+        .silverPrice {
+            color: #d1d5db;
+        }
+        
+        .cardChange {
+            margin-top: 12px;
+            font-size: 24px;
+            color: #22c55e;
+            font-weight: bold;
+        }
+        /* MAIN */
+        
+        .main {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+        /* CHART CARD */
+        
+        .chartCard {
+            background: linear-gradient(145deg, #071226, #0b1324);
+            border-radius: 24px;
+            padding: 25px;
+            border: 1px solid #123;
+            box-shadow: 0 0 25px rgba(0, 150, 255, .1);
+        }
+        
+        .chartTitle {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #38bdf8;
+        }
+        
+        canvas {
+            width: 100%;
+            height: 420px !important;
+        }
+        /* SIDE PANEL */
+        
+        .sidePanel {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        /* SWITCH */
+        
+        .switchBox {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        
+        .switchBtn {
+            background: #111827;
+            border: none;
+            color: white;
+            padding: 18px;
+            border-radius: 18px;
+            font-size: 22px;
+            cursor: pointer;
+            transition: .3s;
+        }
+        
+        .switchBtn.active {
+            background: linear-gradient(90deg, #0ea5e9, #2563eb);
+            box-shadow: 0 0 25px #0ea5e977;
+        }
+        /* CALCULATOR */
+        
+        .calculator {
+            background: linear-gradient(145deg, #071226, #0b1324);
+            border-radius: 24px;
+            padding: 25px;
+            border: 1px solid #123;
+        }
+        
+        .calculator h2 {
+            margin-bottom: 20px;
+            font-size: 32px;
+        }
+        
+        select,
+        input {
+            width: 100%;
+            padding: 18px;
+            margin-bottom: 15px;
+            border: none;
+            border-radius: 16px;
+            background: #111827;
+            color: white;
+            font-size: 18px;
+        }
+        
+        .calcBtn {
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 18px;
+            background: linear-gradient(90deg, #0ea5e9, #2563eb);
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .3s;
+        }
+        
+        .calcBtn:hover {
+            transform: scale(1.02);
+        }
+        
+        .result {
+            margin-top: 20px;
+            font-size: 30px;
+            color: #22c55e;
+            font-weight: bold;
+        }
+        /* AI CARD */
+        
+        .aiCard {
+            background: linear-gradient(145deg, #071226, #0b1324);
+            border-radius: 24px;
+            padding: 25px;
+            border: 1px solid #6d28d9;
+            box-shadow: 0 0 25px #6d28d933;
+        }
+        
+        .aiCard h2 {
+            margin-bottom: 20px;
+            font-size: 32px;
+        }
+        
+        .aiPrediction {
+            font-size: 34px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        .aiPrediction.up {
+            color: #22c55e;
+        }
+        
+        .aiPrediction.down {
+            color: #ef4444;
+        }
+        /* BAR */
+        
+        .bar {
+            width: 100%;
+            height: 18px;
+            background: #111827;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        
+        .barFill {
+            height: 100%;
+            width: 72%;
+            background: linear-gradient(90deg, #7c3aed, #2563eb);
+            border-radius: 20px;
+            animation: move 2s infinite alternate;
+        }
+        
+        @keyframes move {
+            from {
+                width: 55%;
+            }
+            to {
+                width: 80%;
+            }
+        }
+        /* FOOTER */
+        
+        .footer {
+            margin-top: 20px;
+            background: #071226;
+            border-radius: 20px;
+            padding: 18px;
+            font-size: 22px;
+            color: #38bdf8;
+            display: flex;
+            gap: 20px;
+            overflow: hidden;
+        }
+        
+        .ticker {
+            white-space: nowrap;
+            animation: ticker 20s linear infinite;
+        }
+        
+        @keyframes ticker {
+            from {
+                transform: translateX(100%);
+            }
+            to {
+                transform: translateX(-100%);
+            }
+        }
+        /* RESPONSIVE */
+        
+        @media(max-width:1200px) {
+            .topCards {
+                grid-template-columns: 1fr;
+            }
+            .main {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- HEADER -->
+        <div class="header">
+
+            <div class="logo">
+                <div class="logoDot"></div>
+                KGS — Karachi Gold & Silver
+            </div>
+
+            <div class="topRight">
+
+                <div class="location">
+                    <i class="fa-solid fa-location-dot"></i> Karachi, Pakistan
+                </div>
+
+                <div class="live">
+                    LIVE
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- TOP STATS -->
+        <div class="topCards">
+
+            <div class="card">
+
+                <div class="cardTitle">
+                    Gold 1g (24K)
+                </div>
+
+                <div class="cardPrice goldPrice" id="goldGram">
+                    Rs 41,409
+                </div>
+
+                <div class="cardChange" id="goldChange">
+                    +128 (0.31%)
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <div class="cardTitle">
+                    Gold 1 Tola
+                </div>
+
+                <div class="cardPrice goldPrice" id="goldTola">
+                    Rs 500,309
+                </div>
+
+                <div class="cardChange">
+                    +1,547 (0.31%)
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <div class="cardTitle">
+                    Silver 1g
+                </div>
+
+                <div class="cardPrice silverPrice" id="silverGram">
+                    Rs 716
+                </div>
+
+                <div class="cardChange" id="silverChange">
+                    +3 (0.42%)
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- MAIN -->
+        <div class="main">
+
+            <!-- CHART -->
+            <div class="chartCard">
+
+                <div class="chartTitle">
+                    Live Market Trend (24K Gold)
+                </div>
+
+                <canvas id="marketChart"></canvas>
+
+            </div>
+
+            <!-- SIDE -->
+            <div class="sidePanel">
+
+                <!-- SWITCH -->
+                <div class="switchBox">
+
+                    <button class="switchBtn active">
+          🟨 Gold
+        </button>
+
+                    <button class="switchBtn">
+          ⬜ Silver
+        </button>
+
+                </div>
+
+                <!-- CALCULATOR -->
+                <div class="calculator">
+
+                    <h2>Calculator</h2>
+
+                    <select id="karat">
+
+          <option value="1">
+            24K
+          </option>
+
+          <option value="0.916">
+            22K
+          </option>
+
+          <option value="0.875">
+            21K
+          </option>
+
+          <option value="0.75">
+            18K
+          </option>
+
+        </select>
+
+                    <input type="number" id="grams" placeholder="Enter grams">
+
+                    <button class="calcBtn" onclick="calculateWorth()">
+          Calculate
+        </button>
+
+                    <div class="result" id="result">
+                        --
+                    </div>
+
+                </div>
+
+                <!-- AI -->
+                <div class="aiCard">
+
+                    <h2>
+                        🤖 AI Prediction
+                    </h2>
+
+                    <div class="aiPrediction up" id="prediction">
+                        Prices may go UP
+                    </div>
+
+                    <div class="bar">
+                        <div class="barFill"></div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer">
+
+            <div class="ticker">
+
+                Gold prices increased by Rs 128 (0.31%) ↑ | Silver prices increased by Rs 3 (0.42%) ↑ | KGS — Karachi Gold & Silver | Live Market Running...
+
+            </div>
+
+        </div>
+
+    </div>
+    <script>
+        // =========================
+        // MARKET VALUES
+        // =========================
+
+        let goldPrice = 41409;
+        let silverPrice = 716;
+
+        let currentMode = "gold";
+
+
+        // =========================
+        // DOM ELEMENTS
+        // =========================
+
+        const goldGram =
+            document.getElementById("goldGram");
+
+        const goldTola =
+            document.getElementById("goldTola");
+
+        const silverGram =
+            document.getElementById("silverGram");
+
+        const goldChange =
+            document.getElementById("goldChange");
+
+        const silverChange =
+            document.getElementById("silverChange");
+
+        const prediction =
+            document.getElementById("prediction");
+
+        const result =
+            document.getElementById("result");
+
+        const gramsInput =
+            document.getElementById("grams");
+
+        const karatSelect =
+            document.getElementById("karat");
+
+        const chartTitle =
+            document.querySelector(".chartTitle");
+
+        const switchBtns =
+            document.querySelectorAll(".switchBtn");
+
+
+        // =========================
+        // CHART SETUP
+        // =========================
+
+        const labels = [];
+        const data = [];
+
+        const ctx =
+            document.getElementById(
+                "marketChart"
+            );
+
+        const chart =
+            new Chart(ctx, {
+
+                type: "line",
+
+                data: {
+
+                    labels: labels,
+
+                    datasets: [{
+
+                        label: "Market Price",
+
+                        data: data,
+
+                        borderColor: "#0ea5e9",
+
+                        borderWidth: 4,
+
+                        tension: .4,
+
+                        pointRadius: 0,
+
+                        fill: true,
+
+                        backgroundColor: "rgba(14,165,233,.1)"
+
+                    }]
+
+                },
+
+                options: {
+
+                    responsive: true,
+
+                    plugins: {
+
+                        legend: {
+
+                            labels: {
+
+                                color: "white"
+
+                            }
+
+                        }
+
+                    },
+
+                    scales: {
+
+                        x: {
+
+                            ticks: {
+
+                                color: "#94a3b8"
+
+                            },
+
+                            grid: {
+
+                                color: "#111827"
+
+                            }
+
+                        },
+
+                        y: {
+
+                            ticks: {
+
+                                color: "#94a3b8"
+
+                            },
+
+                            grid: {
+
+                                color: "#111827"
+
+                            }
+
+                        }
+
+                    }
+
+                }
+
+            });
+
+
+        // =========================
+        // BUTTON EVENTS
+        // =========================
+
+        switchBtns[0].onclick =
+            () => switchMode("gold");
+
+        switchBtns[1].onclick =
+            () => switchMode("silver");
+
+
+        // =========================
+        // SWITCH MODE
+        // =========================
+
+        function switchMode(mode) {
+
+            currentMode = mode;
+
+            switchBtns.forEach(btn => {
+
+                btn.classList.remove(
+                    "active"
+                );
+
+            });
+
+            // GOLD MODE
+            if (mode === "gold") {
+
+                switchBtns[0]
+                    .classList.add("active");
+
+                karatSelect.style.display =
+                    "block";
+
+                gramsInput.placeholder =
+                    "Enter gold grams";
+
+                chartTitle.innerHTML =
+                    "Live Market Trend (24K Gold)";
+
+            }
+
+            // SILVER MODE
+            else {
+
+                switchBtns[1]
+                    .classList.add("active");
+
+                karatSelect.style.display =
+                    "none";
+
+                gramsInput.placeholder =
+                    "Enter silver grams";
+
+                chartTitle.innerHTML =
+                    "Live Market Trend (Silver)";
+
+            }
+
+        }
+
+
+        // =========================
+        // AI PREDICTION
+        // =========================
+
+        function updateAI() {
+
+            const bullish =
+                Math.random() > .5;
+
+            if (bullish) {
+
+                prediction.innerHTML =
+
+                    currentMode === "gold" ?
+                    "Gold may go UP ↑" :
+                    "Silver may go UP ↑";
+
+                prediction.className =
+                    "aiPrediction up";
+
+            } else {
+
+                prediction.innerHTML =
+
+                    currentMode === "gold" ?
+                    "Gold may go DOWN ↓" :
+                    "Silver may go DOWN ↓";
+
+                prediction.className =
+                    "aiPrediction down";
+
+            }
+
+        }
+
+
+        // =========================
+        // CALCULATOR
+        // =========================
+
+        function calculateWorth() {
+
+            const grams =
+                parseFloat(
+                    gramsInput.value
+                );
+
+            if (!grams) {
+
+                result.innerHTML = "--";
+
+                return;
+
+            }
+
+            let worth = 0;
+
+            // GOLD
+            if (currentMode === "gold") {
+
+                const karat =
+                    parseFloat(
+                        karatSelect.value
+                    );
+
+                worth =
+                    grams *
+                    goldPrice *
+                    karat;
+
+            }
+
+            // SILVER
+            else {
+
+                worth =
+                    grams *
+                    silverPrice;
+
+            }
+
+            result.innerHTML =
+
+                `Rs ${
+    Math.round(worth)
+    .toLocaleString()
+  }`;
+
+        }
+
+
+        // =========================
+        // LIVE MARKET ENGINE
+        // =========================
+
+        function updateMarket() {
+
+            // GOLD MOVEMENT
+            goldPrice +=
+                (Math.random() - .5) * 120;
+
+            // SILVER MOVEMENT
+            silverPrice +=
+                (Math.random() - .5) * 5;
+
+
+            // LIMITS
+            if (goldPrice < 40500) {
+
+                goldPrice = 40500;
+
+            }
+
+            if (goldPrice > 42500) {
+
+                goldPrice = 42500;
+
+            }
+
+            if (silverPrice < 680) {
+
+                silverPrice = 680;
+
+            }
+
+            if (silverPrice > 760) {
+
+                silverPrice = 760;
+
+            }
+
+
+            // UPDATE UI
+            goldGram.innerHTML =
+
+                `Rs ${
+    Math.round(goldPrice)
+    .toLocaleString()
+  }`;
+
+            goldTola.innerHTML =
+
+                `Rs ${
+    Math.round(goldPrice * 12.1)
+    .toLocaleString()
+  }`;
+
+            silverGram.innerHTML =
+
+                `Rs ${
+    Math.round(silverPrice)
+  }`;
+
+
+            // RANDOM CHANGES
+            goldChange.innerHTML =
+
+                `+${
+    Math.floor(Math.random()*200)
+  } (0.31%)`;
+
+            silverChange.innerHTML =
+
+                `+${
+    Math.floor(Math.random()*6)
+  } (0.42%)`;
+
+
+            // AI
+            updateAI();
+
+
+            // CHART
+            const time =
+                new Date()
+                .toLocaleTimeString();
+
+            labels.push(time);
+
+            // GOLD GRAPH
+            if (currentMode === "gold") {
+
+                data.push(goldPrice);
+
+            }
+
+            // SILVER GRAPH
+            else {
+
+                data.push(silverPrice);
+
+            }
+
+            // LIMIT GRAPH
+            if (labels.length > 20) {
+
+                labels.shift();
+
+                data.shift();
+
+            }
+
+            chart.update();
+
+        }
+
+
+        // =========================
+        // START
+        // =========================
+
+        switchMode("gold");
+
+        updateMarket();
+
+        setInterval(updateMarket, 2000);
+    </script>
+
+</body>
+
+</html>
